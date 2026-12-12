@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChandanCart.in — Online Shopping in India (₹)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP CHANDANCART-STYLE HEADER -->
+  <header class="amz-header">
+    <div class="amz-navbar">
+      <!-- Brand Logo -->
+      <a href="#home" class="nav-logo nav-item" data-view="home" title="ChandanCart.in Home">
+        <span class="logo-text">ChandanCart<span class="logo-in">.in</span></span>
+        <span class="logo-smile"></span>
+      </a>
+
+      <!-- Delivery Location -->
+      <button class="nav-location nav-item" id="btn-change-location" type="button">
+        <span class="loc-icon">📍</span>
+        <div class="nav-stack">
+          <span class="nav-line-1">Deliver to <span id="header-user-city">India</span></span>
+          <span class="nav-line-2" id="header-pincode">India 000000</span>
+        </div>
+      </button>
+
+      <!-- Search Bar -->
+      <form class="nav-search" id="search-form">
+        <select id="search-category-select" aria-label="Search category">
+          <option value="all">All</option>
+          <option value="mobiles">Mobiles</option>
+          <option value="electronics">Electronics</option>
+          <option value="fashion">Clothing &amp; Fashion</option>
+          <option value="home">Home &amp; Kitchen</option>
+          <option value="books">Books</option>
+          <option value="beauty">Cosmetics &amp; Beauty</option>
+          <option value="grocery">Grocery</option>
+        </select>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search ChandanCart.in (e.g., Kurta, Lipstick, Basmati Rice, iPhone...)"
+          autocomplete="off"
+        />
+        <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+      </form>
+
+      <!-- Right Navigation Actions -->
+      <div class="nav-right">
+        <div class="nav-lang nav-item" title="Currency: Indian Rupee (INR)">
+          <span>🇮🇳</span>
+          <span class="nav-line-2">INR ₹</span>
+        </div>
+
+        <!-- Login / Account Link -->
+        <button class="nav-item nav-stack" id="nav-account-btn" type="button">
+          <span class="nav-line-1" id="nav-greeting">Hello, sign in</span>
+          <span class="nav-line-2">Account &amp; Lists ▾</span>
+        </button>
+
+        <!-- Buy Dashboard Link -->
+        <button class="nav-item nav-stack" id="nav-dashboard-btn" type="button" data-view="dashboard">
+          <span class="nav-line-1">Returns &amp;</span>
+          <span class="nav-line-2">Buy Dashboard</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="nav-item nav-cart" id="nav-cart-btn" type="button" aria-label="Open Cart">
+          <div class="cart-icon-wrap">
+            <span class="cart-count" id="cart-count">0</span>
+            <span class="cart-emoji">🛒</span>
+          </div>
+          <span class="nav-line-2">Cart</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SECONDARY SUB-NAVBAR -->
+    <nav class="amz-subnav" aria-label="Main Navigation">
+      <button class="subnav-btn subnav-all" id="btn-open-drawer" type="button">☰ All</button>
+      <button class="subnav-btn active" data-view="home" type="button">Home</button>
+      <button class="subnav-btn" data-view="categories" data-category="all" type="button">Categories</button>
+      <button class="subnav-btn" data-view="categories" data-category="mobiles" type="button">Mobiles</button>
+      <button class="subnav-btn" data-view="categories" data-category="electronics" type="button">Electronics</button>
+      <button class="subnav-btn" data-view="categories" data-category="fashion" type="button">Clothing &amp; Fashion</button>
+      <button class="subnav-btn" data-view="categories" data-category="home" type="button">Home &amp; Kitchen</button>
+      <button class="subnav-btn" data-view="categories" data-category="books" type="button">Books</button>
+      <button class="subnav-btn" data-view="categories" data-category="beauty" type="button">Cosmetics &amp; Beauty</button>
+      <button class="subnav-btn" data-view="categories" data-category="grocery" type="button">Grocery</button>
+      <button class="subnav-btn" data-view="dashboard" type="button">Buy Dashboard</button>
+      <button class="subnav-btn" data-view="account" type="button">Account</button>
+      <button class="subnav-btn" data-view="login" id="subnav-login-btn" type="button">Login</button>
+    </nav>
+  </header>
+
+  <!-- ALL CATEGORIES SIDEBAR DRAWER -->
+  <div class="drawer-backdrop" id="category-drawer-backdrop"></div>
+  <aside class="category-drawer" id="category-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span>👤 Hello, <strong id="drawer-user-name">Guest</strong></span>
+      <button class="drawer-close" id="btn-close-drawer" type="button">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4>Shop By Category</h4>
+        <div id="drawer-category-list"></div>
+      </div>
+      <div class="drawer-section">
+        <h4>Your Pages</h4>
+        <button class="drawer-link" data-view="home" type="button">🏠 Home Storefront</button>
+        <button class="drawer-link" data-view="account" type="button">👤 Your Account</button>
+        <button class="drawer-link" data-view="dashboard" type="button">📦 Buy Dashboard &amp; Orders</button>
+        <button class="drawer-link" id="drawer-cart-link" type="button">🛒 Open Shopping Cart</button>
+        <button class="drawer-link" data-view="login" id="drawer-login-link" type="button">🔐 Sign In / Switch Account</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="main-container">
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-slides" id="hero-slides">
+          <div class="hero-slide active" style="background: linear-gradient(120deg, #131921 0%, #232f3e 55%, #ff9900 140%);">
+            <div class="hero-content">
+              <span class="hero-badge">GREAT INDIAN DEALS • PRICES IN ₹</span>
+              <h1>Upgrade Your Tech, Fashion &amp; Home</h1>
+              <p>Up to 65% off on 5G Smartphones, Laptops, Air Fryers &amp; Bestsellers. Instant checkout via UPI, Cards &amp; Net Banking.</p>
+              <div class="hero-actions">
+                <button class="btn-amz-primary" data-view="categories" data-category="all" type="button">Shop All Categories</button>
+                <button class="btn-amz-secondary" data-view="dashboard" type="button">Open Buy Dashboard</button>
+              </div>
+            </div>
+            <div class="hero-visual">🛍️</div>
+          </div>
+          <div class="hero-slide" style="background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 60%, #38bdf8 140%);">
+            <div class="hero-content">
+              <span class="hero-badge">ELECTRONICS FEST • NO COST EMI</span>
+              <h1>Top Smartphones &amp; Audio Starting ₹1,399</h1>
+              <p>Same-day &amp; Next-day Prime-style delivery across India with 100% secure Payment Gateway.</p>
+              <div class="hero-actions">
+                <button class="btn-amz-primary" data-view="categories" data-category="electronics" type="button">Explore Electronics</button>
+                <button class="btn-amz-secondary" data-view="categories" data-category="mobiles" type="button">Browse 5G Mobiles</button>
+              </div>
+            </div>
+            <div class="hero-visual">📱</div>
+          </div>
+        </div>
+        <button class="hero-arrow prev" id="hero-prev" type="button" aria-label="Previous Banner">‹</button>
+        <button class="hero-arrow next" id="hero-next" type="button" aria-label="Next Banner">›</button>
+      </div>
+
+      <!-- Shop by Category Strip -->
+      <section class="home-section overlap-hero">
+        <div class="section-header">
+          <h2>Shop by Category</h2>
+          <button class="link-btn" data-view="categories" data-category="all" type="button">See all categories ›</button>
+        </div>
+        <div class="category-cards-grid" id="home-category-cards"></div>
+      </section>
+
+      <!-- Today's Featured Products (in ₹) -->
+      <section class="home-section">
+        <div class="section-header">
+          <div>
+            <h2>Today's Deals &amp; Bestsellers (Prices in ₹)</h2>
+            <p class="section-sub">Click Add to Cart or Buy Now to open the final Payment Gateway</p>
+          </div>
+          <div class="quick-filter-pills" id="home-quick-pills"></div>
+        </div>
+        <div class="products-grid" id="home-products-grid"></div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. CATEGORIES VIEW ==================== -->
+    <section id="view-categories" class="page-view">
+      <div class="page-banner">
+        <div>
+          <h1 id="cat-page-title">All Categories</h1>
+          <p id="cat-page-subtitle">Showing all products with prices in Indian Rupees (₹)</p>
+        </div>
+        <div class="cat-controls">
+          <label>
+            Max Price: <strong id="price-filter-label">₹80,000</strong>
+            <input type="range" id="price-filter-range" min="100" max="80000" step="100" value="80000" />
+          </label>
+          <select id="sort-select" aria-label="Sort products">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High (₹)</option>
+            <option value="price-desc">Price: High to Low (₹)</option>
+            <option value="rating-desc">Avg. Customer Review</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-tabs-bar" id="category-tabs-bar"></div>
+      <div class="results-meta" id="category-results-meta"></div>
+      <div class="products-grid" id="category-products-grid"></div>
+    </section>
+
+    <!-- ==================== 3. LOGIN / REGISTER VIEW ==================== -->
+    <section id="view-login" class="page-view">
+      <div class="login-wrapper">
+        <div class="login-logo">amazekart<span>.in</span></div>
+        <div class="login-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-signin" type="button">Sign in</button>
+            <button class="auth-tab" id="tab-register" type="button">Create account</button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="signin-form" class="auth-form">
+            <h2>Sign in</h2>
+            <div class="form-group">
+              <label for="login-email">Email or mobile phone number</label>
+              <input type="text" id="login-email" placeholder="e.g. demo@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <input type="password" id="login-password" placeholder="Enter your password" required />
+            </div>
+            <div class="form-error" id="signin-error"></div>
+            <button type="submit" class="btn-amz-primary full-width">Sign in</button>
+            <div class="auth-divider"><span>or</span></div>
+            <button type="button" class="btn-amz-outline full-width" id="btn-demo-login">
+              ⚡ One-Click Demo Login (Demo User)
+            </button>
+            <p class="auth-terms">
+              By continuing, you agree to AmazeKart's Conditions of Use and Privacy Notice.
+            </p>
+          </form>
+
+          <!-- Create Account Form -->
+          <form id="register-form" class="auth-form hidden">
+            <h2>Create account</h2>
+            <div class="form-group">
+              <label for="reg-name">Your name</label>
+              <input type="text" id="reg-name" placeholder="First and last name" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Mobile number (+91)</label>
+              <input type="tel" id="reg-phone" placeholder="10-digit mobile number" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <input type="email" id="reg-email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password (at least 6 characters)</label>
+              <input type="password" id="reg-password" minlength="6" placeholder="Create a password" required />
+            </div>
+            <div class="form-error" id="register-error"></div>
+            <button type="submit" class="btn-amz-primary full-width">Create your AmazeKart account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ACCOUNT VIEW ==================== -->
+    <section id="view-account" class="page-view">
+      <div class="page-banner">
+        <div>
+          <h1>Your Account</h1>
+          <p>Manage your profile, delivery addresses, saved items, and security</p>
+        </div>
+        <div id="account-auth-actions"></div>
+      </div>
+
+      <div id="account-content"></div>
+    </section>
+
+    <!-- ==================== 5. BUY DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="page-view">
+      <div class="page-banner">
+        <div>
+          <h1>Buy Dashboard &amp; Orders</h1>
+          <p>Track purchases, total spending in ₹, quick-buy favorites, and open checkout anytime</p>
+        </div>
+        <div class="dashboard-header-actions">
+          <button class="btn-amz-primary" id="dash-checkout-cart-btn" type="button">
+            Checkout Cart (<span id="dash-cart-count">0</span>) → Payment Gateway
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="dashboard-kpis"></div>
+
+      <div class="dashboard-split">
+        <!-- Orders List & Live Tracking -->
+        <div class="dashboard-main">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Your Orders &amp; Delivery Status</h2>
+              <select id="order-filter-select">
+                <option value="all">All Orders</option>
+                <option value="active">Active / In Transit</option>
+                <option value="delivered">Delivered</option>
+              </select>
+            </div>
+            <div id="dashboard-orders-list"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Ready to Buy Cart Summary + Quick Buy Suggestions -->
+        <div class="dashboard-side">
+          <div class="panel-card">
+            <h3>Ready to Buy Now</h3>
+            <div id="dashboard-cart-preview"></div>
+          </div>
+          <div class="panel-card">
+            <h3>Quick Buy Recommendations (₹)</h3>
+            <div id="dashboard-quick-buy"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div class="cart-backdrop" id="cart-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer-header">
+      <h2>🛒 Shopping Cart</h2>
+      <button class="drawer-close" id="btn-close-cart" type="button">✕</button>
+    </div>
+    <div class="cart-free-delivery" id="cart-delivery-bar"></div>
+    <div class="cart-drawer-items" id="cart-drawer-items"></div>
+    <div class="cart-drawer-footer">
+      <div class="cart-subtotal-row">
+        <span>Subtotal (<span id="cart-footer-qty">0</span> items):</span>
+        <strong class="rupee-big" id="cart-footer-total">₹0</strong>
+      </div>
+      <button class="btn-amz-primary full-width" id="btn-proceed-to-buy" type="button">
+        Proceed to Buy &amp; Open Payment Gateway
+      </button>
+      <button class="btn-amz-outline full-width" id="btn-view-buy-dashboard" type="button">
+        Go to Buy Dashboard
+      </button>
+    </div>
+  </aside>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="product-modal-backdrop">
+    <div class="modal-card product-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="btn-close-product-modal" type="button">✕</button>
+      <div id="product-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FINAL PAYMENT GATEWAY MODAL -->
+  <div class="modal-backdrop" id="payment-modal-backdrop">
+    <div class="modal-card payment-modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="btn-close-payment-modal" type="button">✕</button>
+      <div id="payment-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- FOOTER -->
+  <footer class="amz-footer">
+    <button class="back-to-top" id="btn-back-to-top" type="button">Back to top</button>
+    <div class="footer-links">
+      <div>
+        <h4>Get to Know Us</h4>
+        <a href="#home" data-view="home">Home Storefront</a>
+        <a href="#categories" data-view="categories">Browse Categories</a>
+      </div>
+      <div>
+        <h4>Your Shopping</h4>
+        <a href="#account" data-view="account">Your Account</a>
+        <a href="#dashboard" data-view="dashboard">Buy Dashboard</a>
+      </div>
+      <div>
+        <h4>Payments &amp; Currency</h4>
+        <span>All Prices in Indian Rupees (₹ INR)</span>
+        <span>UPI • Cards • Net Banking • COD</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <strong>ChandanCart.in</strong> — ChandanCart-style E-Commerce Frontend • Prices in ₹
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
